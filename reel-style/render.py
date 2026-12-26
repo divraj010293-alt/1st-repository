@@ -131,11 +131,17 @@ def main(cfg_path, out_path):
     cfg = json.loads(pathlib.Path(cfg_path).read_text())
     src, t0, t1 = str(base / cfg["source"]), cfg.get("start", 0), cfg["end"]
     body, total = t1 - t0, t1 - t0 + END
-    words = json.loads((base / cfg["words"]).read_text())
-    words = [dict(w, start=w["start"] - t0, end=w["end"] - t0)
-             for w in words if t0 <= w["start"] and w["end"] <= t1 + 0.05]
-    caps = phrases(words)
-    broll = [dict(b, img=Image.open(base / b["file"]).convert("RGB")) for b in cfg.get("broll", [])]
+    voice = cfg.get("voice_filter", "anull")
+    if "captions" in cfg:       # ready-made phrases: {"captions": [{start, end, words: [{w}]}]}
+        caps = [{"s": c["start"] - t0, "e": c["end"] - t0, "t": " ".join(w["w"] for w in c["words"])}
+                for c in json.loads((base / cfg["captions"]).read_text())["captions"]]
+    else:
+        words = json.loads((base / cfg["words"]).read_text())
+        words = [dict(w, start=w["start"] - t0, end=w["end"] - t0)
+                 for w in words if t0 <= w["start"] and w["end"] <= t1 + 0.05]
+        caps = phrases(words)
+    broll = [dict(b, img=Image.open(base / b["file"]).convert("RGB")) if "file" in b else b
+             for b in cfg.get("broll", [])]
     cuts = sorted({c for b in broll for c in (b["start"], b["end"])} | set(cfg.get("flashes", [])))
     cuts = [c for c in cuts if 0 < c < body] + [body]
     head = headline(cfg["headline"])
@@ -163,7 +169,7 @@ def main(cfg_path, out_path):
              "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
              "-ss", str(t0), "-t", str(body), "-i", src, "-i", str(sfx),
              "-filter_complex",
-             f"[1:a]apad,atrim=0:{total}[v];[v][2:a]amix=inputs=2:duration=first:normalize=0,"
+             f"[1:a]{voice},apad,atrim=0:{total}[v];[v][2:a]amix=inputs=2:duration=first:normalize=0,"
              f"loudnorm=I=-14:TP=-1.5[a]",
              "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-t", str(total),
@@ -178,7 +184,17 @@ def main(cfg_path, out_path):
                     last = Image.frombytes("RGB", (W, fh), raw)
                 frame = head.convert("RGB")
                 b = next((b for b in broll if b["start"] <= t < b["end"]), None)
-                if b:
+                if b and "frames" in b:
+                    # transparent PNG sequence, one per source frame (f_00000.png ...), laid on white
+                    seq = base / b["frames"]
+                    path = seq / f"f_{round((t0 + t) * FPS):05d}.png"
+                    if not path.exists():     # hold the last frame if the sequence is a frame short
+                        path = max(seq.glob("f_*.png"))
+                    ov = Image.open(path).convert("RGBA")
+                    x, y = b.get("crop", [0, 0])
+                    win = Image.new("RGBA", (W, WIN_H), "white")
+                    win.alpha_composite(ov.crop((x, y, x + W, y + WIN_H)))
+                elif b:
                     p = (t - b["start"]) / (b["end"] - b["start"])
                     win = cover(b["img"], W, WIN_H, 1 + 0.12 * p)
                 else:

@@ -19,7 +19,9 @@ Needs ffmpeg, Python with numpy and Pillow, and the Inter fonts
 | `headline` | list of `[text, "white" or "red"]` parts |
 | `zoom`, `crop_x`, `crop_y` | framing of the speaker (source scaled to 1080 px wide) |
 | `flashes` | transition times, in seconds from `start` |
-| `broll` | list of `{file, start, end}` still images shown in the window |
+| `broll` | list of `{file, start, end}` still images, or PNG sequences (below), shown in the window |
+| `captions` | ready-made phrase timeline, used instead of `words` |
+| `voice_filter` | ffmpeg audio filter applied to the voice |
 | `handle`, `avatar` | end card name and picture |
 
-Captions alternate between yellow italic and white. B-roll takes still images only.
+Captions alternate between yellow italic and white. A `broll` entry can also be `{frames, crop: [x, y], start, end}`: a transparent PNG sequence.

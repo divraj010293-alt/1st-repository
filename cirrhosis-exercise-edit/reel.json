@@ -1,0 +1,90 @@
+{
+ "source": "build/keyed.mp4",
+ "captions": "timeline.json",
+ "start": 0,
+ "end": 103.34,
+ "zoom": 1.624,
+ "crop_x": 415,
+ "crop_y": 1190,
+ "headline": [
+  [
+   "Cirrhosis Mein ",
+   "white"
+  ],
+  [
+   "Exercise Zaroori",
+   "red"
+  ]
+ ],
+ "handle": "Dr Dheeraj Mahar",
+ "avatar": "build/avatar.jpg",
+ "voice_filter": "aresample=48000,volume=-8dB,highpass=f=70,afftdn=nr=10:nf=-40",
+ "flashes": [
+  5.86
+ ],
+ "broll": [
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 11.92,
+   "end": 27.76
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 31.96,
+   "end": 39.56
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 41.74,
+   "end": 50.86
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 58.44,
+   "end": 63.1
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 66.92,
+   "end": 83.98
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 87.78,
+   "end": 92.9
+  },
+  {
+   "frames": "build/scenes",
+   "crop": [
+    0,
+    215
+   ],
+   "start": 97.82,
+   "end": 103.34
+  }
+ ]
+}

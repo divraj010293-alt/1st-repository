@@ -29,3 +29,14 @@ python3 audio.py /tmp/audio
 python3 build.py source/original.mp4 /tmp/overlay /tmp/audio output/cirrhosis-exercise-final.mp4
 ```
 Caption phrase times in `timeline.py` were set from Whisper segment times, checked against a pause map of the voice.
+
+## Reel-style version
+`output/cirrhosis-exercise-reel.mp4` uses the layout in `../reel-style`: headline, video window,
+phrase captions, flash transitions and a Follow end card, with the animated scenes as cutaways.
+
+```sh
+node reel_scenes.js "$PWD" build/scenes
+python3 reel_key.py source/original.mp4 build/keyed.mp4
+ffmpeg -ss 8 -i build/keyed.mp4 -frames:v 1 -vf "crop=380:380:590:1195" build/avatar.jpg
+python3 ../reel-style/render.py reel.json output/cirrhosis-exercise-reel.mp4
+```
