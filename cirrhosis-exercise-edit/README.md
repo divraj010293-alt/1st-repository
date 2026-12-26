@@ -37,6 +37,6 @@ phrase captions, flash transitions and a Follow end card, with the animated scen
 ```sh
 node reel_scenes.js "$PWD" build/scenes
 python3 reel_key.py source/original.mp4 build/keyed.mp4
-ffmpeg -ss 8 -i build/keyed.mp4 -frames:v 1 -vf "crop=400:400:595:1320" build/avatar.jpg
+ffmpeg -ss 8 -i source/original.mp4 -frames:v 1 -vf "crop=520:520:540:1185" build/avatar.jpg
 python3 ../reel-style/render.py reel.json output/cirrhosis-exercise-reel.mp4
 ```
