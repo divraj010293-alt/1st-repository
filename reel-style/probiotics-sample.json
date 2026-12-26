@@ -1,0 +1,14 @@
+{
+  "source": "../probiotics-edit/assets/probiotics.mp4",
+  "words": "../probiotics-edit/assets/transcript.json",
+  "start": 0,
+  "end": 20,
+  "zoom": 1.45,
+  "crop_x": 0,
+  "crop_y": 1130,
+  "headline": [["Start Taking ", "white"], ["Probiotics Wisely", "red"]],
+  "handle": "Dr Dheeraj Mahar",
+  "flashes": [6, 13],
+  "avatar": "avatar.jpg",
+  "broll": []
+}
